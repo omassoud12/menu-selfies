@@ -133,7 +133,7 @@ export default function Menu({ menu, t, order, onLang, onPick, onAdd, go }) {
                   <div><h3>{x.name}</h3><div className="sz">
                     {x.sizes.map((s) => (
                       <button key={s.id} className={ok === x.id + ':' + s.id ? 'ok' : undefined} aria-label={`${x.name} ${sizeName(t, s)} ${usd(s.price)}`} onClick={(e) => add(e, x, s)}>
-                        <span className="szc">+ {t[s.label] ? <b>{t[s.label]}</b> : s.label} <span>{usd(s.price)}</span></span>
+                        <span className="szc">{s.label && <small className={t[s.label] ? 'w' : undefined}>{sizeName(t, s)}</small>}<span>+{usd(s.price)}</span></span>
                         {ok === x.id + ':' + s.id && <svg className="okm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
                       </button>
                     ))}
