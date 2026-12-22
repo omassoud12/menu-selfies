@@ -64,6 +64,18 @@ img{max-width:100%}
 .pol{background:#fff;color:var(--ink);padding:9px 9px 12px;box-shadow:0 3px 10px rgba(90,50,10,.22);text-align:start;display:flex;flex-direction:column;direction:ltr;transition:transform .18s}
 .pol:nth-child(4n+1){transform:rotate(-1.4deg)}.pol:nth-child(4n+2){transform:rotate(1deg)}.pol:nth-child(4n+3){transform:rotate(1.2deg)}.pol:nth-child(4n){transform:rotate(-1deg)}
 button.pol:hover{transform:rotate(0) translateY(-4px)}
+/* Burger album: polaroids hanging on a rope. Each one swings a little around its peg. */
+.album{row-gap:26px}
+.hang{position:relative;display:flex;flex-direction:column;padding-top:16px}
+.hang>.pol{flex:1;transform-origin:50% 0;transform:rotate(var(--r));animation:sway 4.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.hang:nth-child(4n+1){--r:-1.6deg;--d:-1.2s}.hang:nth-child(4n+2){--r:1.2deg;--d:-3.1s}.hang:nth-child(4n+3){--r:1.6deg;--d:-.4s}.hang:nth-child(4n){--r:-1.1deg;--d:-2.3s}
+.hang>button.pol:hover{animation-play-state:paused}
+@keyframes sway{from{transform:rotate(calc(var(--r) - 1.3deg))}to{transform:rotate(calc(var(--r) + 1.3deg))}}
+.rope{position:absolute;top:0;left:-9px;width:calc(100% + 18px);height:20px;overflow:visible;pointer-events:none}
+.rope path{fill:none;stroke:#7A5A33;stroke-width:2.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.peg{position:absolute;left:50%;top:2px;width:13px;height:30px;margin-left:-6.5px;border-radius:3px 3px 4px 4px;background:linear-gradient(90deg,#A8763D,#E2B97F 45%,#B8854A);box-shadow:0 2px 3px rgba(60,30,0,.35);z-index:2;pointer-events:none}
+.peg::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:#6E4A22;border-radius:1px}
+@media(min-width:760px){.album{row-gap:38px}.hang{padding-top:20px}.peg{top:3px;height:34px;width:15px;margin-left:-7.5px}.peg::after{top:13px}}
 .pic{position:relative;display:block;aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#3a1a12,#0E0B0A 72%);overflow:hidden;container-type:inline-size}
 .pic>.stk{position:absolute;width:86%;left:7%;top:50%;translate:0 -52%}
 .pic>img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}.pic>img.cov{inset:0;width:100%;height:100%;object-fit:cover}

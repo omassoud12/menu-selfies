@@ -118,8 +118,13 @@ export default function Menu({ menu, t, order, onLang, onPick, onAdd, go }) {
         <section id="s-burgers">
           <h2 className="brush">{t.burgers}</h2>
           <div className="album">
+            {/* The photos hang on a rope with a wooden peg, like prints drying on a line. */}
             {menu.burgers.map((b, i) => (
-              <button key={b.id} className="pol" onClick={() => onPick(b)}><Photo menu={menu} line={freshBurger(b)} lazy={i > 1} /><b>{b.name}</b><small dir="auto">{aboutOf(b, t)}</small><i>{usd(b.price)}</i></button>
+              <div className="hang" key={b.id}>
+                <svg className="rope" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3Q50 17 100 3" /></svg>
+                <button className="pol" onClick={() => onPick(b)}><Photo menu={menu} line={freshBurger(b)} lazy={i > 1} /><b>{b.name}</b><small dir="auto">{aboutOf(b, t)}</small><i>{usd(b.price)}</i></button>
+                <span className="peg" aria-hidden="true" />
+              </div>
             ))}
           </div>
         </section>
