@@ -1,0 +1,16 @@
+# Netlify cache rules. Phones keep these files instead of downloading them again.
+
+# Built code, styles and fonts: the file name changes when the content does, so keep them a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos and icons keep their names when replaced: use them for a day,
+# then show the old copy while checking for a new one in the background.
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/og.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

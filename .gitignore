@@ -1,0 +1,17 @@
+# Installed packages and build output
+node_modules
+dist
+
+# Secrets and local settings
+.env
+.env.*
+.vscode
+
+# Working files that are not part of the website
+PROMPT.md
+design-demo.html
+
+# System files and logs
+.DS_Store
+Thumbs.db
+*.log

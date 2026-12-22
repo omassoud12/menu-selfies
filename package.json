@@ -1,0 +1,17 @@
+{
+  "name": "selfies-menu",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "preview": "npm run preview -w client",
+    "test": "npm test -w client"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
