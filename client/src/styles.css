@@ -37,7 +37,7 @@ img{max-width:100%}
 .rays{position:absolute;left:-9%;top:44%;width:13%;z-index:1}
 .hg p{font-size:clamp(15px,2.4vw,20px);line-height:1.4;padding-bottom:26px}
 .hb{position:relative;padding-block:10px 12px;max-width:430px;width:100%;justify-self:end}
-.deal{position:absolute;left:-10px;top:-66px;width:90px;height:90px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-content:center;text-align:center;font:400 27px/1 'Permanent Marker','Comic Sans MS',cursive;transform:rotate(-10deg);z-index:1}
+.deal{position:absolute;left:-10px;top:-66px;width:90px;height:90px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-content:center;text-align:center;font:400 27px/1 'Permanent Marker','Comic Sans MS',cursive;transform:rotate(-10deg);z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .deal small{font:600 12px/1.1 Changa,sans-serif;display:block;margin-top:3px;white-space:pre-line}
 .vfc{position:absolute;width:26px;height:26px;border:3px solid #fff;z-index:2;pointer-events:none}
 .vfc.a{left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:10px}.vfc.b{right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:10px}
