@@ -7,7 +7,7 @@ export default function Added({ menu, t, order, onAnother, go }) {
     <div className="ad"><div>
       <h1 tabIndex={-1}>{t.added}</h1>
       <div className="bigp"><div>
-        <Photo menu={menu} line={line} />
+        <Photo menu={menu} line={line} sizes="320px" />
         <h2>{itemOf(menu, line).name}</h2>
         <p><span dir="auto">{noteOf(menu, line, t)}</span><span className="n">{usd(unitPrice(menu, line))}</span></p>
       </div></div>

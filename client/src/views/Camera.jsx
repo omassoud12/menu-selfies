@@ -47,7 +47,7 @@ export default function Camera({ menu, t, order, draft, setDraft, onLang, onAdd,
         <div className="track" ref={track} tabIndex={0} aria-label={t.burgers} onScroll={onScroll}
           onKeyDown={(e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); slide(i + d, true); } }}>
           {burgers.map((b) => (
-            <div className="sl" key={b.id}><h2>{b.name}</h2><div className="b"><Burger burger={b} line={lineOf(b)} /></div><p dir="auto">{noteOf(menu, lineOf(b), t) || aboutOf(b, t)}</p></div>
+            <div className="sl" key={b.id}><h2>{b.name}</h2><div className="b"><Burger burger={b} line={lineOf(b)} sizes="300px" /></div><p dir="auto">{noteOf(menu, lineOf(b), t) || aboutOf(b, t)}</p></div>
           ))}
         </div>
         <button className="ic ar" style={{ left: 2 }} aria-label={t.prev} onClick={() => slide(i - 1, true)}><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg></button>

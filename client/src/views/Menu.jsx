@@ -46,18 +46,19 @@ export default function Menu({ menu, t, order, onLang, onPick, onAdd, go }) {
       }, { rootMargin: `-${line}px 0px -${Math.max(0, innerHeight - line - 1)}px 0px` });
       for (const g of GROUPS) io.observe(document.getElementById('s-' + g));
     };
-    watch();
-    bottom.observe(end.current);
+    const start = requestAnimationFrame(() => setTimeout(() => { watch(); bottom.observe(end.current); }));
     addEventListener('resize', watch);
     addEventListener('scrollend', arrive);
     // Phones that never send scrollend, or a press that does not scroll at all.
     const pressed = () => { clearTimeout(timer); timer = setTimeout(arrive, 1200); };
     tabs.current.addEventListener('click', pressed);
     const bar = tabs.current;
-    return () => { io.disconnect(); bottom.disconnect(); clearTimeout(timer); removeEventListener('resize', watch); removeEventListener('scrollend', arrive); bar.removeEventListener('click', pressed); };
+    return () => { cancelAnimationFrame(start); io?.disconnect(); bottom.disconnect(); clearTimeout(timer); removeEventListener('resize', watch); removeEventListener('scrollend', arrive); bar.removeEventListener('click', pressed); };
   }, []);
   // Keep the active tab visible in the tab row on narrow phones, without touching the page scroll.
+  const firstTab = useRef(true);
   useEffect(() => {
+    if (firstTab.current) { firstTab.current = false; return; }
     const row = tabs.current.firstElementChild, btn = row.querySelector('[aria-current=true]');
     const r = row.getBoundingClientRect(), b = btn.getBoundingClientRect();
     const by = b.left < r.left ? b.left - r.left - 8 : b.right > r.right ? b.right - r.right + 8 : 0;
@@ -95,7 +96,7 @@ export default function Menu({ menu, t, order, onLang, onPick, onAdd, go }) {
           <div className="hb">
             <div className="deal"><span>+{usd(menu.combo.price).replace('.00', '')}</span><small>{t.deal}</small></div>
             <svg className="rays" viewBox="0 0 60 90" aria-hidden="true"><g fill="#FFC914"><path d="M22 0Q40 14 56 34Q34 30 22 0Z" /><path d="M0 44Q26 38 54 48Q26 58 0 44Z" /><path d="M20 90Q32 66 56 60Q44 82 20 90Z" /></g></svg>
-            <div><Burger burger={hero} line={freshBurger(hero)} /></div>
+            <div><Burger burger={hero} line={freshBurger(hero)} sizes="(min-width: 1000px) 430px, 45vw" first /></div>
             {/* Camera viewfinder around the burger: the selfie idea at first sight. */}
             <span className="vfc a" aria-hidden="true" /><span className="vfc b" aria-hidden="true" /><span className="vfc c" aria-hidden="true" /><span className="vfc d" aria-hidden="true" />
             <span className="rec" aria-hidden="true">REC</span>
@@ -122,7 +123,7 @@ export default function Menu({ menu, t, order, onLang, onPick, onAdd, go }) {
             {menu.burgers.map((b, i) => (
               <div className="hang" key={b.id}>
                 <svg className="rope" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3Q50 17 100 3" /></svg>
-                <button className="pol" onClick={() => onPick(b)}><Photo menu={menu} line={freshBurger(b)} lazy={i > 1} /><b>{b.name}</b><small dir="auto">{aboutOf(b, t)}</small><i>{usd(b.price)}</i></button>
+                <button className="pol" onClick={() => onPick(b)}><Photo menu={menu} line={freshBurger(b)} lazy={i > 1} sizes="(min-width: 760px) 240px, 42vw" /><b>{b.name}</b><small dir="auto">{aboutOf(b, t)}</small><i>{usd(b.price)}</i></button>
                 <span className="peg" aria-hidden="true" />
               </div>
             ))}
@@ -137,7 +138,7 @@ export default function Menu({ menu, t, order, onLang, onPick, onAdd, go }) {
                   <Photo menu={menu} line={{ type: 'extra', id: x.id }} lazy />
                   <div><h3>{x.name}</h3><div className="sz">
                     {x.sizes.map((s) => (
-                      <button key={s.id} className={ok === x.id + ':' + s.id ? 'ok' : undefined} aria-label={`${x.name} ${sizeName(t, s)} ${usd(s.price)}`} onClick={(e) => add(e, x, s)}>
+                      <button key={s.id} className={ok === x.id + ':' + s.id ? 'ok' : undefined} aria-label={[x.name, sizeName(t, s), '+' + usd(s.price)].filter(Boolean).join(' ')} onClick={(e) => add(e, x, s)}>
                         <span className="szc">{s.label && <small className={t[s.label] ? 'w' : undefined}>{sizeName(t, s)}</small>}<span>+{usd(s.price)}</span></span>
                         {ok === x.id + ':' + s.id && <svg className="okm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
                       </button>

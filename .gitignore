@@ -15,3 +15,7 @@ design-demo.html
 .DS_Store
 Thumbs.db
 *.log
+
+# Local test reports
+jasontest
+*.report.json

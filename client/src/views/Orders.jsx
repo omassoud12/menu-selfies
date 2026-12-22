@@ -49,7 +49,7 @@ export default function Orders({ menu, t, order, setOrder, who, setWho, onLang, 
     <div className="or"><div className="wrap">
       <div className="orh"><Back t={t} onClick={() => go('menu')} /><h1 tabIndex={-1}>{t.orders}</h1><Lang t={t} onClick={onLang} /></div>
       {!order.length ? (
-        <div className="empty"><div className="b"><Burger burger={sample} line={freshBurger(sample)} /></div><p>{t.empty}</p><button className="pill yel" onClick={onStart}>{t.start}</button></div>
+        <div className="empty"><div className="b"><Burger burger={sample} line={freshBurger(sample)} sizes="200px" /></div><p>{t.empty}</p><button className="pill yel" onClick={onStart}>{t.start}</button></div>
       ) : (
         <div className="org has">
           <div className="its">

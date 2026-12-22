@@ -22,7 +22,7 @@ export default function Edit({ menu, t, draft, setDraft, editing, onDone, onBack
       <div className="edp">
         <div className="edh"><Back t={t} onClick={onBack} /><h1 tabIndex={-1} dir="ltr">{b.name}</h1><span /></div>
         <div className={'b' + (draft.combo ? ' co' : '')}>
-          <Burger burger={b} line={draft} gap={30} all />
+          <Burger burger={b} line={draft} gap={30} all sizes="(min-width: 820px) 440px, 200px" />
           <img src="/img/fries.webp" alt="" /><img src="/img/pepsi.webp" alt="" />
         </div>
       </div>
