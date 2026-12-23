@@ -1,4 +1,4 @@
-import { itemOf } from './order.js';
+import { itemOf, nameOf } from './order.js';
 
 // A burger is a pile of photo layers cut on one shared 1250px canvas.
 // Each layer is only moved up by the height of what lies under it.
@@ -55,14 +55,14 @@ export function Burger({ burger, line, gap = 0, all = false, lazy = false, sizes
 const part = (sizes, k) => (/^[\d.]+px$/.test(sizes) ? Math.round(parseFloat(sizes) * k) + 'px' : sizes);
 
 /** The square photo of any order line. A combo burger also shows its fries and Pepsi. */
-export function Photo({ menu, line, lazy = false, sizes = '110px' }) {
+export function Photo({ menu, line, t, lazy = false, sizes = '110px' }) {
   const item = itemOf(menu, line);
   const combo = line.type === 'burger' && line.combo;
   return (
     <span className={combo ? 'pic co' : 'pic'}>
       {line.type === 'burger' ? <Burger burger={item} line={line} lazy={lazy} sizes={sizes} />
         : item.img ? <img {...srcs(item.img)} sizes={sizes} alt="" loading={lazy ? 'lazy' : undefined} decoding="async" className={item.cover ? 'cov' : undefined} />
-        : <span className="txt">{item.name}</span>}
+        : <span className="txt" dir="auto">{t ? nameOf(item, t) : item.name}</span>}
       {combo && <><img className="cf" {...srcs('fries')} sizes={part(sizes, 0.3)} alt="" decoding="async" /><img className="cp" {...srcs('pepsi')} sizes={part(sizes, 0.2)} alt="" decoding="async" /></>}
     </span>
   );

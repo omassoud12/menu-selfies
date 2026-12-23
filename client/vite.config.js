@@ -2,8 +2,9 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 import { T } from './src/i18n.js';
 
-// The two fonts the first screen needs at once: the title font and the main Arabic font. The others load when used.
-const PRELOAD = [/^assets\/permanent-marker-latin-400-.*\.woff2$/, /^assets\/changa-arabic-.*\.woff2$/];
+// The fonts the first screen needs at once: the title font, and the Arabic font (Cairo) for text (500) and
+// buttons (700). The others load when used.
+const PRELOAD = [/^assets\/permanent-marker-latin-400-.*\.woff2$/, /^assets\/cairo-arabic-500-.*\.woff2$/, /^assets\/cairo-arabic-700-.*\.woff2$/];
 
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, import.meta.dirname, ''), ...process.env };

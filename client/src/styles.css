@@ -1,8 +1,8 @@
 /* Design tokens and all page styles. Ported 1:1 from the approved design. */
-:root{color-scheme:light;--red:#C40D1E;--yel:#FFC914;--cream:#FFF6E3;--ink:#1B1210;--black:#0E0B0A;--dim:#6B5A50;--num:'Barlow Condensed','Arial Narrow',sans-serif}
+:root{color-scheme:light;--red:#C40D1E;--yel:#FFC914;--cream:#FFF6E3;--ink:#1B1210;--black:#0E0B0A;--dim:#6B5A50;--num:'Barlow Condensed',Cairo,'Arial Narrow',sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--cream);color:var(--ink);font:500 16px/1.5 Changa,Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 16px/1.5 Changa,Cairo,Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -26,6 +26,8 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hero{background:radial-gradient(circle at 76% 72%,rgba(196,13,30,.62),transparent 46%),#0B0908;color:#fff;overflow:hidden}
 .top{display:flex;align-items:center;justify-content:space-between;padding-block:14px 0}
+.hero .top{position:relative;z-index:10}
+.hero .stk img{pointer-events:none}
 .top img{width:68px;height:68px;border-radius:50%;display:block}
 .hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:10px;direction:ltr}
 .hg h1{font:400 clamp(38px,9.6vw,96px)/1.02 'Permanent Marker','Comic Sans MS',cursive;text-transform:uppercase;padding-block:16px 16px;transform:rotate(-4deg);transform-origin:0 100%}
@@ -38,7 +40,7 @@ img{max-width:100%}
 .hg p{font-size:clamp(15px,2.4vw,20px);line-height:1.4;padding-bottom:26px}
 .hb{position:relative;padding-block:10px 12px;max-width:430px;width:100%;justify-self:end}
 .deal{position:absolute;left:-10px;top:-66px;width:90px;height:90px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-content:center;text-align:center;font:400 27px/1 'Permanent Marker','Comic Sans MS',cursive;transform:rotate(-10deg);z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.deal small{font:600 12px/1.1 Changa,sans-serif;display:block;margin-top:3px;white-space:pre-line}
+.deal small{font:600 12px/1.1 Changa,Cairo,sans-serif;display:block;margin-top:3px;white-space:pre-line}
 .vfc{position:absolute;width:26px;height:26px;border:3px solid #fff;z-index:2;pointer-events:none}
 .vfc.a{left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:10px}.vfc.b{right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:10px}
 .vfc.c{left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:10px}.vfc.d{right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:10px}
@@ -58,10 +60,10 @@ img{max-width:100%}
 .tabs button[aria-current=true]{background:var(--ink);color:var(--yel)}
 .menu section{padding-top:26px;scroll-margin-top:56px}
 .end{height:1px}
-.menu h2{font:700 27px/1.25 'Permanent Marker',Changa,sans-serif;width:max-content;padding:4px 30px 6px 26px;margin:0 -8px 18px;transform:rotate(-1.5deg)}
+.menu h2{font:700 27px/1.25 'Permanent Marker',Changa,Cairo,sans-serif;width:max-content;padding:4px 30px 6px 26px;margin:0 -8px 18px;transform:rotate(-1.5deg)}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:20px 16px}
 @media(min-width:760px){.album{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}}
-.pol{background:#fff;color:var(--ink);padding:9px 9px 12px;box-shadow:0 3px 10px rgba(90,50,10,.22);text-align:start;display:flex;flex-direction:column;direction:ltr;transition:transform .18s}
+.pol{background:#fff;color:var(--ink);padding:9px 9px 12px;box-shadow:0 3px 10px rgba(90,50,10,.22);text-align:start;display:flex;flex-direction:column;transition:transform .18s}
 .pol:nth-child(4n+1){transform:rotate(-1.4deg)}.pol:nth-child(4n+2){transform:rotate(1deg)}.pol:nth-child(4n+3){transform:rotate(1.2deg)}.pol:nth-child(4n){transform:rotate(-1deg)}
 button.pol:hover{transform:rotate(0) translateY(-4px)}
 /* Burger album: polaroids hanging on a rope. Each one swings when the page opens, then rests:
@@ -82,12 +84,12 @@ button.pol:hover{transform:rotate(0) translateY(-4px)}
 .pic>img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}.pic>img.cov{inset:0;width:100%;height:100%;object-fit:cover}
 .pic.co>.stk{width:70%;left:1%}
 .pic>img.cf,.pic>img.cp{inset:auto;height:auto;object-fit:fill;bottom:9%}.pic>img.cf{width:29%;right:13%;z-index:1}.pic>img.cp{width:19%;right:2%;bottom:11%}
-.txt{position:absolute;inset:6%;display:grid;place-items:center;text-align:center;font:400 17cqw/1.1 'Permanent Marker',cursive;color:var(--yel)}
+.txt{position:absolute;inset:6%;display:grid;place-items:center;text-align:center;font:400 17cqw/1.1 'Permanent Marker',Cairo,cursive;color:var(--yel)}
 .pol b{font:700 21px/1.05 var(--num);margin-top:10px;min-height:44px}
-.pol small{font-size:13px;line-height:1.3;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 4px}
+.pol small{font-size:13px;line-height:1.3;color:var(--dim);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:2.6em;margin:2px 0 4px}
 .pol i{font:800 27px/1 var(--num);color:var(--red)}
 .ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.ex article{display:flex;align-items:center;gap:14px;background:#fff;padding:10px;direction:ltr;border-radius:18px;box-shadow:0 3px 12px rgba(90,50,10,.13)}
+.ex article{display:flex;align-items:center;gap:14px;background:#fff;padding:10px;border-radius:18px;box-shadow:0 3px 12px rgba(90,50,10,.13)}
 .ex article>div{flex:1}
 .ex .pic{width:86px;flex:none;border-radius:13px}
 .ex h3{font:700 22px/1.05 var(--num)}
@@ -96,8 +98,8 @@ button.pol:hover{transform:rotate(0) translateY(-4px)}
 .sz button{position:relative;flex:1 1 0;max-width:96px;min-height:50px;padding:5px 4px;border:2px solid var(--ink);border-radius:14px;font:700 18px/1 var(--num);transition:background .15s}
 .sz button:hover{background:var(--yel)}
 .szc{display:grid;justify-items:center;gap:3px}
-.szc small{font:700 13px/1 var(--num);letter-spacing:.06em;color:var(--dim)}.szc small.w{font:600 12px/1 Changa,sans-serif;letter-spacing:0}
-.szc>span{color:#B00B1A;white-space:nowrap}
+.szc small{font:700 13px/1 var(--num);letter-spacing:.06em;color:var(--dim)}.szc small.w{font:600 12px/1 Changa,Cairo,sans-serif;letter-spacing:0}
+.szc>span{color:#B00B1A;white-space:nowrap;direction:ltr}
 .szc small,.szc>span{unicode-bidi:isolate}
 @media(max-width:374px){.ex article{gap:10px}.ex .pic{width:70px}.sz{gap:5px}.sz button{font-size:16px}}
 .sz button.ok{background:var(--ink);border-color:var(--ink)}.sz button.ok .szc{visibility:hidden}
@@ -171,8 +173,8 @@ a.fi b{color:var(--yel)}a.fi:hover{background:#2A201C}
 .ad h1{text-align:center;font-size:32px;line-height:1.2}
 .bigp{position:relative;margin-inline:18px;color:var(--ink)}
 .bigp::before,.bigp::after{content:"";position:absolute;inset:0;background:#CFC7C2;transform:rotate(7deg)}.bigp::after{background:#E9E3DE;transform:rotate(2deg)}
-.bigp>div{position:relative;z-index:1;background:#fff;padding:13px 13px 16px;transform:rotate(-3deg);direction:ltr}
-.bigp h2{font:400 25px/1.15 'Permanent Marker',cursive;text-align:center;margin:14px 0 8px}
+.bigp>div{position:relative;z-index:1;background:#fff;padding:13px 13px 16px;transform:rotate(-3deg)}
+.bigp h2{font:400 25px/1.15 'Permanent Marker',Cairo,cursive;text-align:center;margin:14px 0 8px}
 .bigp p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--dim);font-size:15px;line-height:1.35}
 .bigp p .n{flex:none;font-size:32px;font-weight:800;color:var(--red)}
 .ad .g{display:grid;gap:10px}
@@ -182,16 +184,16 @@ a.fi b{color:var(--yel)}a.fi:hover{background:#2A201C}
 .orh h1{text-align:center;font-size:30px;line-height:1.2}
 .org{display:grid;gap:26px;padding-bottom:30px}
 .its{display:flex;flex-direction:column;gap:20px}
-.it{display:flex;gap:16px;align-items:center;direction:ltr}
+.it{display:flex;gap:16px;align-items:center}
 .it .pol{width:124px;flex:none;padding:8px 8px 22px}
 .it>div:last-child{flex:1}
 .it h2{font:700 25px/1 var(--num)}
 .it p{font-size:15px;line-height:1.35;margin-block:4px 8px}
 .qt{display:flex;align-items:center;justify-content:space-between}
-.qt div{display:flex;align-items:center;border:2px solid #fff;border-radius:24px}
+.qt div{display:flex;align-items:center;border:2px solid #fff;border-radius:24px;direction:ltr}
 .qt button{width:44px;height:44px;font:700 26px/1 var(--num)}
 .qt .n{font-size:22px;min-width:18px;text-align:center}.qt>.n{font-size:27px;font-weight:800;color:var(--yel)}
-.it .ed1{width:auto;height:auto;min-width:44px;min-height:44px;text-align:start;font:600 15px/1 Changa,sans-serif;text-decoration:underline;color:var(--yel)}
+.it .ed1{width:auto;height:auto;min-width:44px;min-height:44px;text-align:start;font:600 15px/1 Changa,Cairo,sans-serif;text-decoration:underline;color:var(--yel)}
 .more{min-height:52px;border:2px dashed #fff;border-radius:12px;font-weight:600;font-size:18px;width:100%}
 .pay{background:var(--cream);color:var(--ink);padding:20px 18px 22px;display:flex;flex-direction:column;gap:14px;align-self:start;margin-inline:-18px;border-top:14px solid var(--yel)}
 .pay label{font-weight:600;display:block;line-height:1.3}
@@ -212,3 +214,16 @@ button:disabled{cursor:not-allowed}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 .live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .note{padding:40px 20px;text-align:center}
+
+/* Changa has no Arabic letters here, so Arabic falls through to Cairo while Latin keeps Changa and its line measurements. */
+/* Arabic (Cairo): text 500, buttons 700, titles and item names 800. */
+html[lang=ar]{font-synthesis-weight:none}
+html[lang=ar] :is(.go p,.pay label,.row,.err,.hint,.toast>span,.it p,.sl p,.pol small){font-weight:500}
+html[lang=ar] :is(button,.pill,.lang,.deal small,.szc small.w){font-weight:700}
+html[lang=ar] :is(h1,h2,h3,.pol b,.toast b,.tot>span:first-child){font-weight:800}
+html[lang=ar] .hg h1{font-weight:400}
+/* Narrow phones in Arabic: the 4 tabs fit in one row, and the camera counter keeps clear of the red button. */
+@media(max-width:400px){html[lang=ar] .tabs div{gap:2px}html[lang=ar] .tabs button{padding:0 8px;font-size:16px}}
+@media(max-width:360px){html[lang=ar] .ctl{padding-inline:2px}html[lang=ar] .ctl .stackb{gap:7px}html[lang=ar] .ctl .mini{width:42px;height:48px;padding:3px 3px 11px}html[lang=ar] .ctl .mini .pic{height:34px}html[lang=ar] .ctl .stackb .n{font-size:19px}html[lang=ar] .shut{width:78px;height:78px}}
+@media(max-width:360px){html[lang=ar] .it{gap:12px}html[lang=ar] .it .pol{width:100px}html[lang=ar] .qt{gap:8px}html[lang=ar] .bar .pill{padding:6px 18px;white-space:nowrap}}
+html[lang=ar] .bar .pill{white-space:nowrap}

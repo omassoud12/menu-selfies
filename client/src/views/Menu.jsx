@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Burger, Photo } from '../Photo.jsx';
 import { fly, still } from '../motion.js';
-import { aboutOf, freshBurger, sizeName, usd } from '../order.js';
+import { aboutOf, freshBurger, nameOf, sizeName, usd } from '../order.js';
 import { Lang, Stack } from '../ui.jsx';
 
 const GROUPS = ['burgers', 'sides', 'sauces', 'drinks'];
@@ -123,7 +123,7 @@ export default function Menu({ menu, t, order, onLang, onPick, onAdd, go }) {
             {menu.burgers.map((b, i) => (
               <div className="hang" key={b.id}>
                 <svg className="rope" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3Q50 17 100 3" /></svg>
-                <button className="pol" onClick={() => onPick(b)}><Photo menu={menu} line={freshBurger(b)} lazy={i > 1} sizes="(min-width: 760px) 240px, 42vw" /><b>{b.name}</b><small dir="auto">{aboutOf(b, t)}</small><i>{usd(b.price)}</i></button>
+                <button className="pol" onClick={() => onPick(b)}><Photo menu={menu} line={freshBurger(b)} lazy={i > 1} sizes="(min-width: 760px) 240px, 42vw" /><b dir="auto">{nameOf(b, t)}</b><small dir="auto">{aboutOf(b, t)}</small><i>{usd(b.price)}</i></button>
                 <span className="peg" aria-hidden="true" />
               </div>
             ))}
@@ -135,11 +135,11 @@ export default function Menu({ menu, t, order, onLang, onPick, onAdd, go }) {
             <div className="ex">
               {menu.extras.filter((x) => x.group === g).map((x) => (
                 <article key={x.id}>
-                  <Photo menu={menu} line={{ type: 'extra', id: x.id }} lazy />
-                  <div><h3>{x.name}</h3><div className="sz">
+                  <Photo menu={menu} line={{ type: 'extra', id: x.id }} t={t} lazy />
+                  <div><h3 dir="auto">{nameOf(x, t)}</h3><div className="sz">
                     {x.sizes.map((s) => (
-                      <button key={s.id} className={ok === x.id + ':' + s.id ? 'ok' : undefined} aria-label={[x.name, sizeName(t, s), '+' + usd(s.price)].filter(Boolean).join(' ')} onClick={(e) => add(e, x, s)}>
-                        <span className="szc">{s.label && <small className={t[s.label] ? 'w' : undefined}>{sizeName(t, s)}</small>}<span>+{usd(s.price)}</span></span>
+                      <button key={s.id} className={ok === x.id + ':' + s.id ? 'ok' : undefined} aria-label={[nameOf(x, t), sizeName(t, s), '+' + usd(s.price)].filter(Boolean).join(' ')} onClick={(e) => add(e, x, s)}>
+                        <span className="szc">{s.label && <small className={sizeName(t, s) !== s.label ? 'w' : undefined}>{sizeName(t, s)}</small>}<span>+{usd(s.price)}</span></span>
                         {ok === x.id + ':' + s.id && <svg className="okm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
                       </button>
                     ))}

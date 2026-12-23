@@ -11,8 +11,8 @@ export function Stack({ menu, order, t, miniRef }) {
   const last = order.at(-1);
   return (
     <>
-      <span className="mini" ref={miniRef}>{last && <Photo menu={menu} line={last} sizes="50px" />}</span>
-      <span><span>{t.items(countOf(order))}</span><span className="n">{usd(totalOf(menu, order))}</span></span>
+      <span className="mini" ref={miniRef}>{last && <Photo menu={menu} line={last} t={t} sizes="50px" />}</span>
+      <span><span dir="auto">{t.items(countOf(order))}</span><span className="n">{usd(totalOf(menu, order))}</span></span>
     </>
   );
 }

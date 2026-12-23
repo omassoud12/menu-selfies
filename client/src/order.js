@@ -5,6 +5,10 @@ export const itemOf = (menu, l) => (l.type === 'extra' ? menu.extras : menu.burg
 
 export const MAX_QTY = 50;
 
+/** An item's name in the customer's language. The WhatsApp message always uses the English name, for the kitchen. */
+export const nameOf = (item, t) => (t.id === 'ar' && item.ar) || item.name;
+const KITCHEN = { id: 'en' };
+
 export function unitPrice(menu, l) {
   const item = itemOf(menu, l);
   if (l.type === 'extra') return item.sizes.find((s) => s.id === l.size).price;
@@ -22,11 +26,12 @@ export const aboutOf = (b, t) => [
   ...b.parts.map((p) => t[p]),
 ].join(t.sep);
 
-export function noteOf(menu, l, t) {
+/** names: the language of item names in the note (the customer's, or KITCHEN for the WhatsApp message). */
+export function noteOf(menu, l, t, names = t) {
   const item = itemOf(menu, l);
   if (l.type === 'extra') return sizeName(t, item.sizes.find((s) => s.id === l.size));
   const dip = l.dip && menu.extras.find((x) => x.id === l.dip);
-  return [l.meat !== item.meat && t[l.meat], l.combo && t.cm, ...l.off.map((p) => t.no + t[p]), dip && t.dipx + dip.name].filter(Boolean).join(' · ');
+  return [l.meat !== item.meat && t[l.meat], l.combo && t.cm, ...l.off.map((p) => t.no + t[p]), dip && t.dipx + nameOf(dip, names)].filter(Boolean).join(' · ');
 }
 
 const keyOf = (l) => JSON.stringify([l.type, l.id, l.size, l.meat, [...(l.off ?? [])].sort(), l.combo, l.dip]);
@@ -53,7 +58,7 @@ export function orderMessage(menu, order, who, t) {
   return [
     t.msgNew, '',
     ...order.flatMap((l) => {
-      const note = noteOf(menu, l, t);
+      const note = noteOf(menu, l, t, KITCHEN);
       return [`${l.qty} × ${itemOf(menu, l).name} - ${usd(l.qty * unitPrice(menu, l))}`, ...(note ? ['   ' + note] : [])];
     }), '',
     t.total + ': \u200E' + usd(totalOf(menu, order)),

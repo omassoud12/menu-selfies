@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { T } from '../i18n.js';
 import { Burger, Photo } from '../Photo.jsx';
-import { MAX_QTY, freshBurger, itemOf, noteOf, orderMessage, totalOf, unitPrice, usd, whatsappUrl } from '../order.js';
+import { MAX_QTY, freshBurger, itemOf, nameOf, noteOf, orderMessage, totalOf, unitPrice, usd, whatsappUrl } from '../order.js';
 import { Back, Lang } from '../ui.jsx';
 
 export default function Orders({ menu, t, order, setOrder, who, setWho, onLang, onEdit, onStart, go }) {
@@ -55,9 +55,9 @@ export default function Orders({ menu, t, order, setOrder, who, setWho, onLang, 
           <div className="its">
             {order.map((l, i) => (
               <div className="it" key={i}>
-                <div className="pol"><Photo menu={menu} line={l} /></div>
+                <div className="pol"><Photo menu={menu} line={l} t={t} /></div>
                 <div>
-                  <h2>{itemOf(menu, l).name}</h2><p dir="auto">{noteOf(menu, l, t)}</p>
+                  <h2 dir="auto">{nameOf(itemOf(menu, l), t)}</h2><p dir="auto">{noteOf(menu, l, t)}</p>
                   {l.type === 'burger' && <button className="ed1" onClick={() => onEdit(i)}>{t.edit1}</button>}
                   <div className="qt">
                     <div><button aria-label={t.less} onClick={() => change(i, -1)}>−</button><span className="n">{l.qty}</span><button aria-label={t.plus} disabled={l.qty >= MAX_QTY} onClick={() => change(i, 1)}>+</button></div>
@@ -89,7 +89,7 @@ export default function Orders({ menu, t, order, setOrder, who, setWho, onLang, 
       )}
       {gone && (
         <div className="toast" role="status">
-          <span><b dir="ltr">{itemOf(menu, gone.line).name}</b> {t.removed}</span>
+          <span><b dir="auto">{nameOf(itemOf(menu, gone.line), t)}</b> {t.removed}</span>
           <button type="button" onClick={undo}>{t.undo}</button>
         </div>
       )}

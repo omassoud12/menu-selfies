@@ -19,3 +19,6 @@ Thumbs.db
 # Local test reports
 jasontest
 *.report.json
+
+# Source font files (the site uses the converted woff2 copies in client/src/fonts)
+cairofonts/

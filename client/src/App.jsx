@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { T } from './i18n.js';
 import { menu } from './menu.js';
-import { addLine, freshBurger, itemOf, validLines } from './order.js';
+import { addLine, freshBurger, itemOf, nameOf, validLines } from './order.js';
 import Added from './views/Added.jsx';
 import Camera from './views/Camera.jsx';
 import Edit from './views/Edit.jsx';
@@ -36,7 +36,7 @@ export default function App() {
     document.querySelector('h1')?.focus({ preventScroll: true });
   }, [view]);
 
-  const add = (line, qty) => { setOrder((o) => addLine(o, line, qty)); setSaid(`${t.added} ${itemOf(menu, line).name}`); };
+  const add = (line, qty) => { setOrder((o) => addLine(o, line, qty)); setSaid(`${t.added} ${nameOf(itemOf(menu, line), t)}`); };
   const camera = (b) => { setDraft(freshBurger(b)); setEditing(null); go('camera'); };
   const done = () => {
     const old = editing !== null && order[editing];

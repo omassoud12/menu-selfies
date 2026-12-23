@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { T } from '../src/i18n.js';
 import { menu } from '../src/menu.js';
-import { MAX_QTY, aboutOf, addLine, orderMessage, totalOf, unitPrice, validLines, whatsappUrl } from '../src/order.js';
+import { MAX_QTY, aboutOf, addLine, nameOf, noteOf, orderMessage, totalOf, unitPrice, validLines, whatsappUrl } from '../src/order.js';
 
 const cheese = { type: 'burger', id: 'cheese', meat: 'chicken', off: ['pickles'], combo: true, dip: 'cheddar-sauce', qty: 2 };
 const fries = { type: 'extra', id: 'fries', size: 'm', qty: 1 };
@@ -16,7 +16,7 @@ test('the WhatsApp message lists every line in Arabic with the total', () => {
   const message = orderMessage(menu, [fries, cheese], { name: ' Omar ', address: ' Tripoli ' }, T.ar);
   assert.equal(message, [
     'طلب جديد', '',
-    '1 × Classic Fries - $4.50', '   M',
+    '1 × Classic Fries - $4.50', '   وسط',
     '2 × Cheese Burger - $21.20', '   صدر دجاج · كومبو · بلا كبيس · صوص زيادة: Cheddar Sauce', '',
     'المجموع: \u200E$25.70', 'الاسم: Omar', 'العنوان: Tripoli',
   ].join('\n'));
@@ -57,4 +57,15 @@ test('the one-line ingredients come from the menu, in both languages', () => {
   const cheese = menu.burgers.find((b) => b.id === 'cheese');
   assert.equal(aboutOf(cheese, T.en), 'Beef or chicken breast, cheese, lettuce, tomato, pickles, special sauce');
   assert.equal(aboutOf(cheese, T.ar), 'لحم بقري أو صدر دجاج، جبنة، خس، بندورة، كبيس، صوص خاص');
+});
+
+test('Arabic names on screen, English names for the kitchen', () => {
+  for (const x of [...menu.burgers, ...menu.extras]) assert.match(x.ar ?? '', /[\u0600-\u06FF]/, `${x.id} has an Arabic name`);
+  const cheese = menu.burgers.find((b) => b.id === 'cheese');
+  assert.equal(nameOf(cheese, T.ar), 'تشيز برغر');
+  assert.equal(nameOf(cheese, T.en), 'Cheese Burger');
+  const line = { type: 'burger', id: 'cheese', meat: 'beef', off: [], combo: false, dip: 'bbq-sauce' };
+  assert.equal(noteOf(menu, line, T.ar), 'صوص زيادة: صوص باربكيو');
+  const message = orderMessage(menu, [{ ...line, qty: 1 }], { name: '', address: 'x' }, T.ar);
+  assert.match(message, /1 × Cheese Burger - \$7\.60\n   صوص زيادة: BBQ Sauce/);
 });

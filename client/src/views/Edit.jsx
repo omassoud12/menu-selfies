@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { LOCK_MS } from '../motion.js';
 import { Burger } from '../Photo.jsx';
-import { itemOf, unitPrice, usd } from '../order.js';
+import { itemOf, nameOf, unitPrice, usd } from '../order.js';
 import { Back } from '../ui.jsx';
 
 export default function Edit({ menu, t, draft, setDraft, editing, onDone, onBack }) {
@@ -20,7 +20,7 @@ export default function Edit({ menu, t, draft, setDraft, editing, onDone, onBack
   return (
     <div className="ed">
       <div className="edp">
-        <div className="edh"><Back t={t} onClick={onBack} /><h1 tabIndex={-1} dir="ltr">{b.name}</h1><span /></div>
+        <div className="edh"><Back t={t} onClick={onBack} /><h1 tabIndex={-1} dir="auto">{nameOf(b, t)}</h1><span /></div>
         <div className={'b' + (draft.combo ? ' co' : '')}>
           <Burger burger={b} line={draft} gap={30} all sizes="(min-width: 820px) 440px, 200px" />
           <img src="/img/fries.webp" alt="" /><img src="/img/pepsi.webp" alt="" />
@@ -40,7 +40,7 @@ export default function Edit({ menu, t, draft, setDraft, editing, onDone, onBack
           <div className="row">
             <select aria-label={t.dip} value={draft.dip ?? ''} onChange={(e) => set({ dip: e.target.value || null })}>
               <option value="">{t.nodip}</option>
-              {menu.extras.filter((x) => x.group === 'sauces').map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+              {menu.extras.filter((x) => x.group === 'sauces').map((x) => <option key={x.id} value={x.id}>{nameOf(x, t)}</option>)}
             </select>
             {draft.dip && <span className="n">+{usd(menu.dip.price)}</span>}
           </div>
